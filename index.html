@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Encontre a rota de menor custo entre capitais brasileiras com o algoritmo de Dijkstra.">
+  <title>Caminho Mais Barato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Página inicial">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span>caminho <span>mais barato</span></span>
+    </a>
+    <span class="algorithm-pill">Dijkstra + Min Heap</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TEORIA DE GRAFOS · TD 02</p>
+      <h1>Viaje mais longe.<br><em>Gaste menos.</em></h1>
+      <p class="intro">Compare as rotas entre capitais brasileiras considerando combustível, autonomia e pedágios.</p>
+    </section>
+
+    <section class="planner" aria-labelledby="planner-title">
+      <div class="planner-heading">
+        <div>
+          <p class="step">PLANEJE SUA VIAGEM</p>
+          <h2 id="planner-title">Para onde vamos?</h2>
+        </div>
+        <span id="graph-status" class="status">Carregando grafo…</span>
+      </div>
+
+      <form id="route-form">
+        <div class="route-fields">
+          <label class="field route-field">
+            <span>Origem</span>
+            <select id="origin" required aria-describedby="origin-help">
+              <option value="">Escolha uma capital</option>
+            </select>
+            <small id="origin-help">Capital onde a viagem começa</small>
+          </label>
+
+          <button id="swap" class="swap" type="button" aria-label="Inverter origem e destino" title="Inverter capitais">⇄</button>
+
+          <label class="field route-field">
+            <span>Destino</span>
+            <select id="destination" required>
+              <option value="">Escolha uma capital</option>
+            </select>
+            <small>Capital onde a viagem termina</small>
+          </label>
+        </div>
+
+        <div class="cost-fields">
+          <label class="field">
+            <span>Preço do combustível</span>
+            <div class="input-with-prefix"><b>R$</b><input id="fuel-price" type="number" min="0.01" step="0.01" value="6.19" required></div>
+          </label>
+          <label class="field">
+            <span>Autonomia do veículo</span>
+            <div class="input-with-suffix"><input id="efficiency" type="number" min="0.1" step="0.1" value="12" required><b>km/L</b></div>
+          </label>
+          <button class="calculate" type="submit"><span>Calcular melhor rota</span><b aria-hidden="true">→</b></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden></section>
+
+    <details class="graph-panel">
+      <summary>
+        <span><b>Lista de adjacências</b><small>Função Show do grafo</small></span>
+        <span class="summary-action">Ver grafo</span>
+      </summary>
+      <div id="graph-view" class="graph-grid"></div>
+    </details>
+  </main>
+
+  <footer><span>Projeto acadêmico · Teoria de Grafos</span><span>Dados: capitais.json</span></footer>
+</body>
+</html>
